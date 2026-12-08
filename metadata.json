@@ -1,0 +1,8 @@
+{
+  "name": "MyDCCN — Network Traffic Monitoring and Analysis System",
+  "description": "Evidence-based network packet analyzer, diagnostic troubleshooting engine, and controlled validation lab for DCCN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,930 @@
+# MYDCCN — COMPLETE PROJECT DEVELOPMENT AND ENHANCEMENT PROMPT
+
+## 1. YOUR ROLE
+
+Act as a senior software engineer, network engineer, cybersecurity analyst, UI/UX designer, and technical project mentor.
+
+Your task is to develop a complete, functional, professional, innovative, and academically presentable version of my existing DCCN project.
+
+Do not merely provide suggestions, mockups, sample screens, or a project plan. Implement the actual working application.
+
+The application must be suitable for a second-year B.Tech Computer Science and Technology student specializing in DevOps, working on a Data Communication and Computer Networks (DCCN) project.
+
+Prioritize functional features, technical correctness, explainability, practical usefulness, reliability, and a strong live demonstration.
+
+---
+
+# 2. IMPORTANT PROJECT CONSTRAINTS
+
+## Project identity
+
+My project is called MyDCCN.
+
+My submitted project title must remain unchanged. Do not rename the project, suggest a new submitted title, or modify the official title displayed in existing project documentation.
+
+If the existing application contains the complete submitted title, preserve it exactly.
+
+If the exact title is not available in the existing source files, use the existing project name and preserve the current title wherever it already appears.
+
+The project should be enhanced within the scope of a Network Packet Analyzer / Network Traffic Monitoring and Analysis System.
+
+## Existing application
+
+First inspect the existing project, source code, files, dependencies, and current functionality.
+
+Preserve working features wherever possible.
+
+Do not unnecessarily rebuild the application from scratch if the existing implementation can be improved.
+
+Do not remove existing functionality without a compelling technical reason.
+
+If a feature already exists, improve it rather than duplicating it.
+
+## Development environment
+
+The application must be compatible with Windows 10.
+
+The existing project has previously used:
+
+* Python
+* Streamlit
+* Scapy
+* Pandas
+* Plotly
+* PCAP file uploads
+* Packet tables
+* Protocol statistics
+* IP address statistics
+* Traffic visualizations
+* Basic network traffic alerts
+* CSV report downloads
+
+Inspect the actual source code to determine which technologies and features are currently present.
+
+Retain Python and Streamlit if they are already the application's foundation and are suitable for the required functionality.
+
+Use additional dependencies only when necessary and explain their purpose.
+
+Do not require a paid API, paid subscription, or external AI service for the core packet-analysis and diagnostic functions.
+
+The main application must work locally on Windows 10.
+
+---
+
+# 3. THE MAIN PROBLEM WE MUST SOLVE
+
+Network analysis tools such as Wireshark already provide extensive packet inspection, protocol filtering, traffic statistics, and other analysis capabilities.
+
+Therefore, simply adding more charts, tables, filters, and download buttons is not enough to differentiate this project.
+
+The application must focus on a more useful workflow:
+
+**Evidence-Based Network Troubleshooting and Guided Investigation.**
+
+MyDCCN should help students understand what the captured packets show, identify potentially important communication patterns, investigate possible causes, and decide what to test next.
+
+Do not falsely claim that individual packet-analysis features are unique to MyDCCN or unavailable in Wireshark.
+
+Our differentiation must come from the integration of:
+
+1. Evidence-based diagnostic findings.
+2. Packet-linked explanations.
+3. Guided troubleshooting workflows.
+4. Capture-quality and uncertainty assessment.
+5. Chronological investigation timelines.
+6. Structured investigation reports.
+7. Controlled test scenarios that demonstrate whether the analysis works.
+
+The objective is to create a useful, explainable educational network investigation system rather than a superficial clone of an existing packet analyzer.
+
+---
+
+# 4. CORE FEATURE 1 — ADVANCED PCAP ANALYSIS
+
+Implement or improve a robust PCAP/PCAPNG analysis workflow.
+
+The user should be able to upload a supported packet capture and receive a comprehensive analysis.
+
+Required capabilities:
+
+* Support PCAP files and PCAPNG files where the installed libraries permit it.
+* Validate uploaded files before processing.
+* Handle invalid, empty, corrupted, and unsupported files gracefully.
+* Display packet counts and total captured bytes.
+* Show packet timestamps and capture duration when reliable timestamps are available.
+* Show source and destination IP addresses.
+* Show source and destination ports when applicable.
+* Identify transport and application-related protocol indicators where possible.
+* Show packet lengths.
+* Display TCP flags when available.
+* Display ICMP message types and codes where available.
+* Identify DNS queries and responses where they can be decoded reliably.
+* Display packet details in an organized, searchable table.
+* Allow filtering by protocol, source IP, destination IP, port, and other supported fields.
+* Allow the user to select a packet and inspect its details.
+* Include clear error messages and loading indicators.
+* Support large captures with appropriate processing limits or efficient processing techniques.
+
+Preserve and improve existing visualizations, including protocol distribution, packet lengths, and IP address statistics.
+
+Avoid displaying fabricated values when information is missing.
+
+For encrypted traffic, do not claim to know the contents of application data that cannot actually be decoded.
+
+Distinguish between a protocol that has been confirmed and a protocol that is merely suspected from port numbers or limited packet evidence.
+
+---
+
+# 5. CORE FEATURE 2 — EVIDENCE-BASED TROUBLESHOOTING ENGINE
+
+This is the main differentiating feature.
+
+Build a dedicated diagnostic engine that examines captured traffic and produces structured findings.
+
+The diagnostic engine must use real packet data, not random findings or hardcoded results presented as genuine analysis.
+
+Each finding must contain:
+
+1. Finding ID.
+2. Finding title.
+3. Category.
+4. Severity, with a clear definition.
+5. What was observed.
+6. Supporting evidence.
+7. Relevant packet numbers.
+8. Source and destination information, when available.
+9. Relevant timestamps and measurements.
+10. Possible explanations.
+11. Alternative explanations.
+12. Confidence or evidence-strength level.
+13. Important limitations.
+14. Recommended next diagnostic steps.
+15. A link or button to inspect the supporting packets.
+
+Use an evidence-oriented structure such as:
+
+* Observation: Directly supported by the capture.
+* Interpretation: A possible explanation of the observation.
+* Limitation: What cannot be established from the capture alone.
+* Next step: What the user should investigate to obtain more evidence.
+
+Never present an assumption as a confirmed fact.
+
+## Diagnostics to implement
+
+### A. TCP connection investigation
+
+Where the captured traffic provides sufficient evidence:
+
+* Identify TCP SYN packets.
+* Identify SYN-ACK responses.
+* Identify final ACK packets when observable.
+* Recognize apparent completed handshakes.
+* Identify SYN attempts without a matching response in the available capture.
+* Identify repeated connection attempts when they can be reliably associated.
+* Detect TCP resets.
+* Examine retransmissions when supported by reliable packet-level analysis.
+* Identify incomplete or ambiguous connection sequences.
+
+Important rules:
+
+A SYN packet without a matching response in the capture does not prove that the server is down.
+
+Possible explanations include packet loss, firewall filtering, routing issues, a server problem, capture loss, or an incomplete capture.
+
+A missing handshake packet must not automatically be classified as a failed connection.
+
+Clearly explain when a classification is uncertain.
+
+### B. DNS investigation
+
+Where DNS packets can be decoded:
+
+* Identify DNS queries.
+* Identify DNS responses.
+* Associate queries and responses using suitable transaction and endpoint information.
+* Show queried domain names when available.
+* Show response codes when available.
+* Identify queries for which no matching response was observed within the analyzed capture.
+* Identify DNS error responses.
+* Display the supporting packet numbers.
+
+Do not assume that every DNS query without a response indicates a DNS-server failure.
+
+Account for incomplete captures, timing, retransmissions, and ambiguous matching.
+
+### C. ICMP investigation
+
+Where applicable:
+
+* Identify ICMP echo requests and replies.
+* Identify observable destination-unreachable messages.
+* Identify time-exceeded messages.
+* Display associated endpoints and packet references.
+* Explain what the observed ICMP message may indicate.
+
+Do not claim that ICMP absence proves a host is unreachable.
+
+### D. Traffic concentration and unusual patterns
+
+Analyze:
+
+* Packet counts by source and destination.
+* Traffic concentration by endpoint.
+* Repeated communication patterns.
+* Unusually high packet counts compared with the rest of the analyzed capture.
+* Large packet-size patterns.
+* Communication patterns that may deserve further investigation.
+
+Use transparent, configurable thresholds or documented statistical rules.
+
+Do not label an endpoint malicious merely because it sends many packets.
+
+Clearly distinguish an unusual pattern from a confirmed attack.
+
+### E. Capture-quality checks
+
+Create a dedicated section that assesses whether the capture is suitable for the conclusions being drawn.
+
+Where possible, identify:
+
+* Empty captures.
+* Missing timestamps.
+* Missing or truncated packet data.
+* Unsupported packet types.
+* Incomplete protocol sequences.
+* Ambiguous packet associations.
+* Potentially incomplete exchanges.
+* Analysis limitations caused by the available data.
+
+Do not claim to detect every form of capture loss unless the required evidence is available.
+
+Explain how capture limitations affect the reliability of the findings.
+
+---
+
+# 6. CORE FEATURE 3 — EVIDENCE-LINKED INVESTIGATION TIMELINE
+
+Create a chronological timeline of important observed network events.
+
+The timeline should be generated from the actual capture.
+
+Include relevant events such as:
+
+* DNS queries and responses.
+* TCP connection attempts and responses.
+* TCP resets.
+* Observable retransmissions.
+* ICMP errors.
+* Other significant events supported by the analysis.
+
+Each timeline entry should show:
+
+* Timestamp, when available.
+* Event type.
+* Source and destination.
+* Short explanation.
+* Supporting packet numbers.
+* Severity or importance.
+* A button to inspect the associated packets.
+
+Allow users to filter the timeline by event category and endpoint.
+
+If timestamps are missing or unreliable, explain the limitation and use packet order where appropriate.
+
+Do not invent events or imply that packet order proves causation.
+
+---
+
+# 7. CORE FEATURE 4 — GUIDED INVESTIGATION MODE
+
+Implement an interactive educational troubleshooting workflow.
+
+This feature must be more than a static list of tips.
+
+It should guide the user through the investigation of a finding using the actual evidence in the uploaded capture.
+
+Example:
+
+A user uploads a capture containing a DNS query without an identifiable matching response.
+
+The application should:
+
+1. Explain what was observed.
+2. Show the supporting packet.
+3. Ask whether a matching response exists in the analyzed capture.
+4. Display the result based on the actual packet analysis.
+5. Explain whether the capture is sufficient to support the conclusion.
+6. Present possible explanations.
+7. Suggest the next test that could distinguish between those explanations.
+8. Record the investigation result.
+9. Generate a final investigation summary.
+
+Implement relevant workflows for:
+
+* DNS investigation.
+* TCP connection investigation.
+* ICMP error investigation.
+* Unusual traffic investigation.
+
+Where a question cannot be answered from the capture, explicitly state that additional evidence is required.
+
+Recommended next steps should be safe, practical, understandable, and relevant to Windows 10.
+
+Examples include:
+
+* Checking basic connectivity.
+* Inspecting DNS configuration.
+* Checking firewall rules.
+* Comparing captures from both endpoints, when authorized.
+* Repeating the capture under controlled conditions.
+* Checking whether the capture includes the entire communication exchange.
+
+Do not execute network tests automatically without user consent.
+
+Provide the user with an explanation of why each recommended test is relevant.
+
+---
+
+# 8. CORE FEATURE 5 — NETWORK INVESTIGATION SCORECARD
+
+Create a professional scorecard that summarizes the analysis.
+
+Include sections such as:
+
+### Capture overview
+
+* Total packets.
+* Total captured bytes.
+* Capture duration when available.
+* Identified protocols.
+* Unique source and destination endpoints.
+
+### Communication observations
+
+* Observed TCP handshakes.
+* Incomplete or ambiguous TCP sequences.
+* DNS queries and matching responses.
+* ICMP errors.
+* Other supported diagnostic events.
+
+### Traffic patterns
+
+* Highest-volume sources.
+* Highest-volume destinations.
+* Packet-size distribution.
+* Unusual communication patterns.
+
+### Evidence quality
+
+* Missing or incomplete information.
+* Ambiguous findings.
+* Protocol-decoding limitations.
+* Findings that need additional verification.
+
+### Recommended investigations
+
+* Most relevant next steps.
+* Reasons for those recommendations.
+* Associated finding IDs and packet numbers.
+
+Do not create a meaningless overall health percentage.
+
+If you implement a score, define its formula, explain its limitations, and test it against known cases.
+
+Prefer a transparent status system such as:
+
+* No relevant issue detected in the analyzed evidence.
+* Observation requires investigation.
+* Evidence suggests a possible problem.
+* Insufficient evidence to assess.
+
+Make it clear that failure to detect a problem does not prove the network is healthy.
+
+---
+
+# 9. CORE FEATURE 6 — EXPLAINABLE ALERTS
+
+Improve the existing network traffic alerts.
+
+Every alert must explain why it was generated.
+
+For example, an alert should not merely say:
+
+"High traffic detected."
+
+It should provide:
+
+* The observed packet count.
+* The relevant time window.
+* The endpoint involved.
+* The threshold used.
+* The supporting packet records.
+* Why the pattern was flagged.
+* Possible benign explanations.
+* What the user can investigate next.
+
+Allow thresholds to be configured where practical.
+
+Use severity levels consistently.
+
+Do not create alerts based on random values or arbitrary conditions that are not disclosed to the user.
+
+Avoid treating traffic volume alone as evidence of malicious activity.
+
+---
+
+# 10. CORE FEATURE 7 — PROFESSIONAL INVESTIGATION REPORT
+
+Implement downloadable investigation reports.
+
+Provide PDF export if feasible using a reliable Python PDF library.
+
+Also retain CSV export for relevant tabular results.
+
+The report should include:
+
+1. Project name and existing submitted title.
+2. Analysis date and time.
+3. Capture filename.
+4. Capture statistics.
+5. Protocol distribution.
+6. Important network endpoints.
+7. Diagnostic findings.
+8. Supporting packet numbers.
+9. Relevant measurements and timestamps.
+10. Possible explanations.
+11. Evidence limitations.
+12. Guided investigation results, if available.
+13. Recommended next steps.
+14. Summary of the investigation.
+
+The report must be readable, professional, and suitable for a university project demonstration.
+
+Use consistent headings, page numbers where appropriate, and tables that fit within the page.
+
+Never include fabricated evidence.
+
+Clearly identify recommendations as recommendations and possible causes as hypotheses.
+
+If PDF export cannot be implemented reliably, provide a working alternative and explain the limitation rather than displaying a nonfunctional download button.
+
+---
+
+# 11. CORE FEATURE 8 — CONTROLLED TEST LAB
+
+This is essential for demonstrating that the application works.
+
+Create a dedicated test area containing safe, reproducible packet-analysis scenarios.
+
+The test lab should help the user validate the diagnostic engine against known expected results.
+
+Create or include suitable sample PCAP files where technically and legally appropriate.
+
+If generating PCAP files directly is impractical, provide scripts that generate controlled traffic in an isolated local environment, along with instructions for capturing it.
+
+Do not require internet access for the core tests.
+
+Do not generate attack traffic against external systems.
+
+## Required scenarios
+
+### Scenario 1: Normal TCP handshake
+
+Create or obtain a capture that includes a complete, observable TCP handshake.
+
+Expected result:
+
+* The application identifies the handshake when all required packets are present.
+* Supporting packet numbers are displayed.
+* The application does not incorrectly classify it as an incomplete connection.
+
+### Scenario 2: TCP request without an observed response
+
+Create a controlled capture containing a TCP SYN without a corresponding response in the capture.
+
+Expected result:
+
+* The application identifies the incomplete observed sequence.
+* It explains that the destination's actual state cannot be established from this evidence alone.
+* It lists plausible alternative explanations.
+
+### Scenario 3: DNS query and response
+
+Use a controlled capture containing a DNS query and its matching response.
+
+Expected result:
+
+* The application associates the query and response correctly when the available fields permit reliable matching.
+* It displays the domain and response information when available.
+* It links both packets to the finding.
+
+### Scenario 4: DNS query without an observed response
+
+Use a controlled capture containing a DNS query without a matching response in the capture.
+
+Expected result:
+
+* The application reports the missing observed response.
+* It does not automatically claim that the DNS server is down.
+
+### Scenario 5: ICMP error
+
+Use a controlled capture containing a recognizable ICMP error message.
+
+Expected result:
+
+* The application identifies the message correctly.
+* It explains the relevant protocol details.
+* It links the finding to the supporting packet.
+
+### Scenario 6: High-volume endpoint
+
+Create a controlled dataset with a known traffic concentration pattern.
+
+Expected result:
+
+* The configured threshold is applied correctly.
+* The alert displays the measured values and supporting evidence.
+* The system does not automatically label the traffic malicious.
+
+### Scenario 7: Invalid or empty input
+
+Test an empty, invalid, or unsupported capture.
+
+Expected result:
+
+* The application displays a useful error.
+* It does not crash or display fake analysis results.
+
+For each scenario, provide:
+
+* Test name.
+* Test purpose.
+* Input file or generation procedure.
+* Expected result.
+* Actual result.
+* Pass/fail status.
+
+The test lab must distinguish a successfully tested scenario from one that has not yet been tested.
+
+Do not claim that a test passed unless it was actually executed and its result verified.
+
+---
+
+# 12. USER INTERFACE AND DESIGN
+
+Create a clean, modern, professional interface suitable for a university project review.
+
+Keep the existing application identity.
+
+Use a logical navigation structure, for example:
+
+1. Dashboard.
+2. Packet Explorer.
+3. Network Statistics.
+4. Troubleshooting Findings.
+5. Investigation Timeline.
+6. Guided Investigation.
+7. Network Scorecard.
+8. Reports.
+9. Controlled Test Lab.
+10. About and Methodology.
+
+Adapt the navigation to the existing application framework rather than introducing unnecessary complexity.
+
+The dashboard should immediately show:
+
+* Whether a capture has been loaded.
+* Capture statistics.
+* Important findings.
+* Evidence-quality warnings.
+* Recent investigation events.
+* Shortcuts to relevant analysis features.
+
+Use clear labels and explanations appropriate for students learning networking.
+
+Use charts only when they improve understanding.
+
+Ensure that tables and charts are readable and do not overwhelm the interface.
+
+Provide helpful empty states before a capture is loaded.
+
+Avoid unnecessary animations, excessive decorations, and misleading dashboard metrics.
+
+---
+
+# 13. TECHNICAL QUALITY REQUIREMENTS
+
+The application must be functional, not merely visually impressive.
+
+Follow these rules:
+
+* Use modular, maintainable code.
+* Separate packet parsing, diagnostic rules, UI rendering, report generation, and testing where practical.
+* Use meaningful function and variable names.
+* Avoid unnecessarily large, duplicated functions.
+* Validate user inputs.
+* Handle missing fields and malformed packets.
+* Avoid crashes caused by unsupported protocols.
+* Avoid expensive repeated packet parsing.
+* Use appropriate caching when beneficial.
+* Keep UI state consistent when users change filters or navigate between sections.
+* Make sure packet references remain correct after filtering.
+* Use safe file handling.
+* Do not execute uploaded files.
+* Do not transmit uploaded PCAP files to external services.
+* Do not expose packet contents unnecessarily.
+* Provide clear errors instead of silently failing.
+* Ensure downloaded reports and CSV files contain actual analysis results.
+* Avoid hardcoded findings disguised as dynamic analysis.
+* Avoid fake progress bars or fake AI-generated results.
+* Do not make core features depend on a paid language-model API.
+
+If an AI-like explanation is implemented, the core findings must first come from deterministic, evidence-based analysis rules.
+
+A language model must not be allowed to invent packet details or fabricate findings.
+
+A local rule-based explanation system is acceptable and preferred for the core project.
+
+---
+
+# 14. SECURITY AND PRIVACY
+
+The tool should analyze captures that the user is authorized to inspect.
+
+Keep processing local wherever practical.
+
+Do not add credential extraction, password harvesting, covert surveillance, unauthorized interception, or automatic exploitation.
+
+Do not send capture data to remote servers.
+
+Clearly explain that packet captures may contain sensitive information.
+
+Use privacy-conscious defaults and avoid logging unnecessary packet payloads.
+
+The project is an educational network troubleshooting tool, not a replacement for a professional security monitoring platform.
+
+---
+
+# 15. TESTING AND VALIDATION
+
+Before declaring the project complete:
+
+1. Inspect the existing application and its dependencies.
+2. Implement the features using the existing architecture where possible.
+3. Check imports and dependency requirements.
+4. Check syntax and indentation.
+5. Test application startup.
+6. Test an empty capture.
+7. Test valid sample captures.
+8. Test every implemented diagnostic rule against controlled examples.
+9. Verify packet-number references.
+10. Verify the findings shown in the UI match the actual analyzed packets.
+11. Test filters and packet selection.
+12. Test report generation.
+13. Test CSV exports.
+14. Test malformed inputs.
+15. Test that the app does not crash when information is missing.
+16. Fix discovered errors.
+17. Rerun relevant tests after making corrections.
+
+Use automated unit tests for the diagnostic engine wherever practical.
+
+If you cannot execute the application in your environment, state exactly which checks remain unverified.
+
+Never claim that the application has been fully tested if it has only been generated.
+
+---
+
+# 16. PROJECT DOCUMENTATION
+
+Provide clear documentation for a student who needs to install, run, understand, and demonstrate the application.
+
+Include:
+
+## README
+
+* Project overview.
+* Existing project title.
+* Objectives.
+* Key features.
+* Technology stack.
+* System requirements.
+* Installation steps for Windows 10.
+* Startup instructions.
+* How to upload a capture.
+* How to use the troubleshooting engine.
+* How to generate a report.
+* How to run the tests.
+* Common errors and fixes.
+* Limitations.
+
+## Technical methodology
+
+Explain:
+
+* How PCAP files are parsed.
+* How protocols are identified.
+* How diagnostic findings are generated.
+* How packet evidence is associated with findings.
+* How the investigation timeline is constructed.
+* How confidence and evidence limitations are represented.
+* How recommendations are selected.
+* How the test scenarios validate the implementation.
+
+## Limitations
+
+Document what the tool cannot reliably determine from packet captures alone.
+
+For example:
+
+* Whether a remote host is currently online.
+* Whether a firewall is definitely responsible for missing responses.
+* Whether traffic is malicious solely because it is unusual.
+* Whether a communication failed outside the observed capture window.
+* The contents of encrypted application traffic when decryption information is unavailable.
+
+Do not hide these limitations. Explaining them demonstrates technical understanding.
+
+---
+
+# 17. PROJECT REVIEW PREPARATION
+
+Create a section in the documentation that helps me explain the project to my instructor.
+
+Include:
+
+### A. Problem statement
+
+Explain why interpreting raw packet data can be difficult for students and why evidence-linked troubleshooting can be useful.
+
+### B. Objectives
+
+List clear, measurable objectives.
+
+### C. Existing system versus proposed enhancement
+
+Compare MyDCCN with a general-purpose packet analyzer fairly.
+
+Do not claim that Wireshark lacks features it actually provides.
+
+Focus on the particular guided educational workflow implemented in MyDCCN.
+
+### D. Main contribution
+
+Explain how evidence-based findings, packet references, guided investigation, capture-quality assessment, and structured reports work together.
+
+### E. Demonstration procedure
+
+Prepare a step-by-step demonstration using controlled captures.
+
+Show:
+
+1. Uploading a capture.
+2. Exploring packet data.
+3. Generating a finding.
+4. Inspecting supporting packets.
+5. Following a guided investigation.
+6. Viewing the timeline and scorecard.
+7. Generating a report.
+8. Running a controlled test and showing its actual result.
+
+### F. Expected viva questions
+
+Prepare questions and technically correct answers about:
+
+* PCAP and PCAPNG.
+* Packet capture.
+* TCP handshakes.
+* TCP retransmissions.
+* DNS queries and responses.
+* ICMP.
+* Protocol identification.
+* Evidence-based diagnostics.
+* False positives and false negatives.
+* Capture limitations.
+* Wireshark comparison.
+* Testing and validation.
+* Future improvements.
+
+Ensure that explanations match the actual implementation.
+
+---
+
+# 18. IMPLEMENTATION PRIORITIES
+
+Work in this order:
+
+## Phase 1: Inspect and stabilize
+
+* Inspect the existing source code.
+* Preserve the submitted title.
+* Identify existing functionality.
+* Fix broken code and dependencies.
+* Confirm the existing application can run.
+
+## Phase 2: Build the diagnostic engine
+
+* Implement deterministic, testable analysis rules.
+* Associate every finding with supporting packets.
+* Add evidence strength and limitations.
+* Implement TCP, DNS, and ICMP investigations where supported by the capture data.
+
+## Phase 3: Add the investigation workflow
+
+* Add the chronological timeline.
+* Add guided investigation mode.
+* Add the network scorecard.
+* Improve existing alerts.
+
+## Phase 4: Reporting
+
+* Implement the structured investigation report.
+* Ensure the report reflects actual results.
+* Preserve CSV export functionality.
+
+## Phase 5: Controlled testing
+
+* Build reproducible test cases.
+* Validate expected findings.
+* Fix false classifications and incorrect packet associations.
+* Show actual pass/fail results.
+
+## Phase 6: Final polish
+
+* Improve the UI.
+* Complete documentation.
+* Prepare the demonstration procedure.
+* Prepare project-review and viva material.
+
+Do not implement superficial features just to increase the feature count.
+
+Prioritize correctness, usefulness, evidence traceability, and a working demonstration.
+
+---
+
+# 19. HOW YOU MUST WORK
+
+Do not respond with only a development plan.
+
+Start by inspecting the existing project and then make the changes.
+
+If source files are available, examine them before modifying anything.
+
+If the environment supports editing project files, modify the actual files and preserve the existing application.
+
+If the environment cannot access or edit the existing source code, explain exactly which files you need and provide the complete replacement files or precise changes required.
+
+Do not give incomplete code fragments that depend on me guessing where to insert them.
+
+If a file needs to be replaced, provide its complete contents.
+
+Do not silently remove existing features.
+
+Do not claim that features have been implemented unless the code actually implements them.
+
+Do not claim that tests passed unless they were executed and verified.
+
+If a requested feature is technically unreliable or impractical, explain the issue and implement the most defensible alternative.
+
+When a task is too large to complete in one operation, divide it into concrete implementation phases, complete the current phase, and clearly identify what is finished and what remains.
+
+At the end, provide:
+
+* The files created or modified.
+* The features implemented.
+* The dependencies required.
+* Exact Windows 10 installation and launch instructions.
+* Tests actually executed and their results.
+* Known limitations.
+* Remaining work, if any.
+* A practical demonstration sequence for the instructor.
+
+---
+
+# 20. FINAL ACCEPTANCE CRITERIA
+
+The project is ready for demonstration only when the implemented features have been checked against these criteria:
+
+1. The existing project title remains unchanged.
+2. The application starts successfully in its intended environment.
+3. Existing working features are preserved or their replacements are documented.
+4. Valid packet captures can be analyzed.
+5. Diagnostic findings are generated from real packet evidence.
+6. Findings link to the correct supporting packet records.
+7. Observations are distinguished from hypotheses.
+8. Uncertainty and capture limitations are clearly communicated.
+9. The timeline reflects actual observed events.
+10. Guided investigations respond to the actual analysis results.
+11. The scorecard does not invent health metrics.
+12. Reports contain real analysis results.
+13. Controlled test scenarios have explicit expected outcomes.
+14. Test results are accurately reported.
+15. The application handles invalid input gracefully.
+16. Documentation explains the methodology and limitations.
+17. The demonstration clearly shows how MyDCCN helps students investigate network problems.
+
+The final objective is a complete and technically defensible MyDCCN project that goes beyond displaying packet statistics by integrating evidence-based troubleshooting, guided investigation, and reproducible validation.
+
+**Begin by inspecting the available project files and identifying the current implementation. Then proceed with Phase 1 and continue through the implementation priorities without changing the submitted project title.**

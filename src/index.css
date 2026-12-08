@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Subtle horizontal scrollbar for touch-scrollable navigation bar on narrow viewports */
+.nav-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(51, 65, 85, 0.8) transparent;
+}
+
+.nav-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(51, 65, 85, 0.85);
+  border-radius: 9999px;
+}
+
+.nav-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(6, 182, 212, 0.6);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
